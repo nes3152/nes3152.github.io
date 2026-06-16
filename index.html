@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Euisuk Nha — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --accent: #4F46E5;
+  --accent-light: #EEF2FF;
+  --text: #111111;
+  --text-muted: #6B7280;
+  --border: #E5E7EB;
+  --bg: #FFFFFF;
+  --bg-section: #F9FAFB;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--text); background: var(--bg);
+  font-size: 16px; line-height: 1.6;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 48px; height: 64px;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-name {
+  font-family: 'DM Serif Display', serif; font-size: 18px;
+  letter-spacing: 0.02em; color: var(--text); text-decoration: none;
+}
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a {
+  font-size: 14px; font-weight: 500; color: var(--text-muted);
+  text-decoration: none; letter-spacing: 0.03em; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--accent); }
+
+/* HERO */
+#hero {
+  min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+  padding: 64px 48px 80px; max-width: 900px;
+}
+.hero-label {
+  font-size: 13px; font-weight: 500; letter-spacing: 0.12em;
+  color: var(--accent); text-transform: uppercase; margin-bottom: 24px;
+}
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(48px, 8vw, 88px);
+  line-height: 1.05; letter-spacing: -0.01em;
+  margin-bottom: 24px; color: var(--text);
+}
+.hero-sub {
+  font-size: 18px; font-weight: 300; color: var(--text-muted);
+  max-width: 520px; line-height: 1.7; margin-bottom: 40px;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 28px; background: var(--accent); color: #fff;
+  font-size: 14px; font-weight: 500; letter-spacing: 0.04em;
+  text-decoration: none; border-radius: 4px;
+  transition: background 0.2s, transform 0.2s;
+}
+.hero-cta:hover { background: #3730a3; transform: translateY(-1px); }
+#cursor {
+  display: inline-block; width: 3px; height: 0.85em;
+  background: var(--accent); vertical-align: middle; margin-left: 2px;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* SECTIONS */
+section { padding: 96px 48px; }
+section:nth-child(even) { background: var(--bg-section); }
+.section-label {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.14em;
+  color: var(--accent); text-transform: uppercase; margin-bottom: 12px;
+}
+h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(28px, 4vw, 40px);
+  margin-bottom: 48px; color: var(--text);
+}
+
+/* ABOUT */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; max-width: 860px; }
+.about-text { font-size: 17px; font-weight: 300; color: #374151; line-height: 1.75; }
+.about-info dt {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;
+}
+.about-info dd { font-size: 15px; margin-bottom: 20px; }
+
+/* SKILLS */
+.skills-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px; max-width: 860px;
+}
+.skill-item {
+  display: flex; align-items: center; gap: 12px; padding: 14px 18px;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+  font-size: 14px; font-weight: 500; transition: border-color 0.2s, box-shadow 0.2s;
+}
+.skill-item:hover { border-color: var(--accent); box-shadow: 0 2px 8px rgba(79,70,229,0.08); }
+.skill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+/* PROJECTS */
+.projects-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 24px; max-width: 860px;
+}
+.project-card {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 28px 28px 28px 0; display: flex; overflow: hidden; position: relative;
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+.project-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-2px); }
+.card-bar {
+  width: 4px; background: var(--border); flex-shrink: 0; border-radius: 4px;
+  margin: 0 24px 0 0; transition: background 0.2s; align-self: stretch;
+}
+.project-card:hover .card-bar { background: var(--accent); }
+.card-content { flex: 1; }
+.card-tag {
+  display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--accent);
+  background: var(--accent-light); padding: 3px 8px; border-radius: 3px; margin-bottom: 12px;
+}
+.card-title { font-family: 'DM Serif Display', serif; font-size: 20px; margin-bottom: 10px; }
+.card-desc { font-size: 14px; color: var(--text-muted); line-height: 1.65; margin-bottom: 16px; }
+.card-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+.tech-pill {
+  font-size: 12px; padding: 3px 10px;
+  border: 1px solid var(--border); border-radius: 20px; color: var(--text-muted);
+}
+.card-links { display: flex; gap: 12px; margin-top: 16px; }
+.card-link { font-size: 13px; font-weight: 500; color: var(--accent); text-decoration: none; }
+.card-link:hover { text-decoration: underline; }
+
+/* EXPERIENCE */
+.exp-list { max-width: 680px; }
+.exp-item { display: flex; gap: 32px; margin-bottom: 48px; }
+.exp-date {
+  font-size: 13px; color: var(--text-muted); white-space: nowrap;
+  padding-top: 3px; min-width: 120px; font-weight: 500;
+}
+.exp-role { font-weight: 600; font-size: 16px; margin-bottom: 2px; }
+.exp-org { font-size: 14px; color: var(--accent); margin-bottom: 8px; }
+.exp-desc { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+.exp-desc li { margin-left: 16px; margin-bottom: 4px; }
+
+/* AWARDS */
+.awards-list { max-width: 680px; }
+.award-item {
+  display: flex; align-items: flex-start; gap: 20px;
+  padding: 20px 0; border-bottom: 1px solid var(--border);
+}
+.award-icon { font-size: 24px; flex-shrink: 0; }
+.award-name { font-weight: 600; font-size: 16px; margin-bottom: 4px; }
+.award-meta { font-size: 13px; color: var(--text-muted); }
+
+/* CONTACT */
+#contact { padding-bottom: 120px; }
+.contact-lead {
+  font-size: 17px; font-weight: 300; color: var(--text-muted);
+  max-width: 460px; line-height: 1.7; margin-bottom: 40px;
+}
+.contact-links { display: flex; flex-wrap: wrap; gap: 16px; }
+.contact-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px;
+  border: 1px solid var(--border); border-radius: 4px;
+  font-size: 14px; font-weight: 500; color: var(--text);
+  text-decoration: none; transition: border-color 0.2s, color 0.2s;
+}
+.contact-btn:hover { border-color: var(--accent); color: var(--accent); }
+.contact-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.contact-btn.primary:hover { background: #3730a3; border-color: #3730a3; color: #fff; }
+
+/* FOOTER */
+footer {
+  padding: 24px 48px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--text-muted);
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+/* FADE IN */
+.fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 700px) {
+  nav { padding: 0 20px; }
+  .nav-links { gap: 16px; }
+  section, #hero { padding: 72px 20px; }
+  .about-grid { grid-template-columns: 1fr; gap: 32px; }
+  .exp-item { flex-direction: column; gap: 4px; }
+  footer { flex-direction: column; gap: 8px; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-in { opacity: 1; transform: none; transition: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-name">Euisuk Nha</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <p class="hero-label">Portfolio</p>
+  <h1><span id="typed-name"></span><span id="cursor"></span></h1>
+  <p class="hero-sub">Data Science student at UC Berkeley building ML pipelines, analytics systems, and data-driven products.</p>
+  <a href="#projects" class="hero-cta">View Projects →</a>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="fade-in">
+    <p class="section-label">About</p>
+    <h2>A bit about me</h2>
+    <div class="about-grid">
+      <p class="about-text">
+        I'm a Data Science student at UC Berkeley (graduating May 2026) with hands-on experience across ML engineering, financial analytics, and data infrastructure. I've built ETL pipelines for real-time sensor data, modeled investment theses for tech companies, analyzed FDA filings, and trained ensemble ML models for satellite orbit correction — I'm drawn to problems where rigorous data work creates tangible decisions.
+      </p>
+      <dl class="about-info">
+        <dt>University</dt>
+        <dd>UC Berkeley</dd>
+        <dt>Degree</dt>
+        <dd>B.A. in Data Science, May 2026</dd>
+        <dt>Location</dt>
+        <dd>Berkeley, CA</dd>
+        <dt>Phone</dt>
+        <dd>510-918-0460</dd>
+        <dt>Interests</dt>
+        <dd>ML Engineering · NLP · Analytics · Finance</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="fade-in">
+    <p class="section-label">Skills</p>
+    <h2>Technical Stack</h2>
+    <div class="skills-grid">
+      <div class="skill-item"><span class="skill-dot"></span>Python</div>
+      <div class="skill-item"><span class="skill-dot"></span>pandas / NumPy</div>
+      <div class="skill-item"><span class="skill-dot"></span>scikit-learn</div>
+      <div class="skill-item"><span class="skill-dot"></span>PyTorch / TensorFlow</div>
+      <div class="skill-item"><span class="skill-dot"></span>XGBoost</div>
+      <div class="skill-item"><span class="skill-dot"></span>SQL / PostgreSQL</div>
+      <div class="skill-item"><span class="skill-dot"></span>Tableau</div>
+      <div class="skill-item"><span class="skill-dot"></span>Excel (Advanced)</div>
+      <div class="skill-item"><span class="skill-dot"></span>AWS (EC2, S3)</div>
+      <div class="skill-item"><span class="skill-dot"></span>Linux / Bash</div>
+      <div class="skill-item"><span class="skill-dot"></span>Git / GitHub</div>
+      <div class="skill-item"><span class="skill-dot"></span>Java / C/C++</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="fade-in">
+    <p class="section-label">Projects</p>
+    <h2>Selected Work</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="card-bar"></div>
+        <div class="card-content">
+          <span class="card-tag">Data Structures · NLP</span>
+          <h3 class="card-title">NGram Frequency Analyzer</h3>
+          <p class="card-desc">Ported a Java data structures implementation to Python, rebuilding TimeSeries and NGramMap components on pandas for vectorized large-scale text processing with sub-millisecond query performance. Extended with peak-year detection, growth rate calculation, Pearson correlation matrix, and 5-year moving average — visualized via an interactive Matplotlib dashboard.</p>
+          <div class="card-tech">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">pandas</span>
+            <span class="tech-pill">Matplotlib</span>
+            <span class="tech-pill">Java</span>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/nes3152" target="_blank" class="card-link">GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="card-bar"></div>
+        <div class="card-content">
+          <span class="card-tag">SQL · Analytics</span>
+          <h3 class="card-title">E-Commerce Customer & Sales Analytics</h3>
+          <p class="card-desc">Queried 500K+ transaction rows using advanced SQL (CTEs, window functions, subqueries) to build a cohort retention and RFM segmentation data product — isolating a high-value 15% cohort driving the majority of repeat revenue. Shipped an executive Tableau dashboard surfacing upsell opportunities that prioritized marketing spend.</p>
+          <div class="card-tech">
+            <span class="tech-pill">SQL</span>
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">Pandas</span>
+            <span class="tech-pill">SQLAlchemy</span>
+            <span class="tech-pill">Tableau</span>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/nes3152" target="_blank" class="card-link">GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="card-bar"></div>
+        <div class="card-content">
+          <span class="card-tag">ML · Recommender System</span>
+          <h3 class="card-title">Healthy Recipe Recommender</h3>
+          <p class="card-desc">Designed a Python filtering pipeline applying calorie thresholds and ingredient frequency analysis to remove noisy outliers. Trained Random Forest, KMeans, and a PyTorch neural classifier with PCA and t-SNE — clustering 5K+ recipes into interpretable health-based groupings validated against nutritional labels.</p>
+          <div class="card-tech">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">PyTorch</span>
+            <span class="tech-pill">scikit-learn</span>
+            <span class="tech-pill">KMeans</span>
+            <span class="tech-pill">pandas</span>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/nes3152" target="_blank" class="card-link">GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="card-bar"></div>
+        <div class="card-content">
+          <span class="card-tag">Astrodynamics · ML</span>
+          <h3 class="card-title">SGP4 Residual Modeling for Satellite Orbit Prediction</h3>
+          <p class="card-desc">Applied ML to correct systematic along-track errors in the SGP4 propagator for the Hubble Space Telescope using 10 years of TLE records. Trained Linear Regression, XGBoost, and Random Forest models on 30-day in-track residuals in the RIC frame. XGBoost reduced worst-case (p95) error by ~50 km; linear regression achieved the most reliable win rate at 54.4%.</p>
+          <div class="card-tech">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">XGBoost</span>
+            <span class="tech-pill">Random Forest</span>
+            <span class="tech-pill">SGP4</span>
+            <span class="tech-pill">scikit-learn</span>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/nes3152" target="_blank" class="card-link">GitHub →</a>
+            <a href="https://drive.google.com/file/d/1lPjvPZuP_0IojUgh2bEKJSvRDCo9nlpC/view?usp=sharing" target="_blank" class="card-link">Notebook →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="card-bar"></div>
+        <div class="card-content">
+          <span class="card-tag">NLP · Classification</span>
+          <h3 class="card-title">Email Intent Classification System</h3>
+          <p class="card-desc">Classified Enron emails into four intent categories across multiple models. A TF-IDF trigram + Logistic Regression pipeline achieved 67% test accuracy — outperforming BERT (61%) and the majority-class baseline (41%). Includes n-gram hyperparameter tuning, 95% confidence intervals, and confusion matrix analysis.</p>
+          <div class="card-tech">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">scikit-learn</span>
+            <span class="tech-pill">BERT / HuggingFace</span>
+            <span class="tech-pill">TF-IDF</span>
+            <span class="tech-pill">PyTorch</span>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/nes3152" target="_blank" class="card-link">GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="fade-in">
+    <p class="section-label">Experience</p>
+    <h2>Where I've worked</h2>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-date">Jan 2026 – Present</div>
+        <div class="exp-body">
+          <div class="exp-role">Data Analyst Intern (AI/ML)</div>
+          <div class="exp-org">IONSIGHT · Berkeley, CA</div>
+          <ul class="exp-desc">
+            <li>Engineered an end-to-end ETL pipeline in Python on Linux ingesting 10K+ real-time sensor/log data streams, improving anomaly detection accuracy by 17%.</li>
+            <li>Built and productionalized ML models for classification of abnormal patterns in large-scale noisy data, cutting false positives by 20%.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Dec 2025 – Jan 2026</div>
+        <div class="exp-body">
+          <div class="exp-role">Finance Analyst</div>
+          <div class="exp-org">Chesley Asset · Seoul, Korea</div>
+          <ul class="exp-desc">
+            <li>Modeled 8+ tech/software companies (e.g., Figma) — translating financial statements into investment theses and buy/hold memos.</li>
+            <li>Built comparable-company and KPI datasets in Excel, cutting analysis turnaround time by ~30%.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">May 2025 – Dec 2025</div>
+        <div class="exp-body">
+          <div class="exp-role">Data Analyst</div>
+          <div class="exp-org">BioJect · Berkeley, CA</div>
+          <ul class="exp-desc">
+            <li>Analyzed 120+ FDA 510(k) filings and 200+ hospital procurement records in Python & SQL to estimate TAM/SAM/SOM and deliver a market-entry risk analysis.</li>
+            <li>Developed 6+ financial models in Excel, improving cost projection accuracy ~25% and shaping the company's pricing roadmap.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS / ACTIVITIES -->
+<section id="awards">
+  <div class="fade-in">
+    <p class="section-label">Activities & Coursework</p>
+    <h2>Beyond the work</h2>
+    <div class="awards-list">
+      <div class="award-item">
+        <div class="award-icon">🎙️</div>
+        <div>
+          <div class="award-name">Vice President — KOJOBS Club</div>
+          <div class="award-meta">UC Berkeley · Aug 2024 – Present · Delivered 6+ career workshops to 100+ student attendees</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-icon">📚</div>
+        <div>
+          <div class="award-name">Relevant Coursework</div>
+          <div class="award-meta">Algorithms · Data Structures · Machine Learning & Data Analytics · Artificial Intelligence · NLP · Data Engineering · Data Mining · Probability · Linear Algebra</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="fade-in">
+    <p class="section-label">Contact</p>
+    <h2>Get in touch</h2>
+    <p class="contact-lead">Open to full-time roles, internships, and research collaborations. Feel free to reach out.</p>
+    <div class="contact-links">
+      <a href="mailto:euisuk.nha@berkeley.edu" class="contact-btn primary">✉ Send an Email</a>
+      <a href="https://github.com/nes3152" target="_blank" class="contact-btn">GitHub</a>
+      <a href="https://www.linkedin.com/in/eui-suk-nha/" target="_blank" class="contact-btn">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Euisuk Nha</span>
+  <span>Berkeley, CA · 510-918-0460</span>
+</footer>
+
+<script>
+  const name = 'Euisuk Nha';
+  let i = 0;
+  const el = document.getElementById('typed-name');
+  function type() {
+    if (i <= name.length) {
+      el.textContent = name.slice(0, i++);
+      setTimeout(type, i === 1 ? 500 : 80);
+    }
+  }
+  setTimeout(type, 400);
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

@@ -11,13 +11,13 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --accent: #4F46E5;
-  --accent-light: #EEF2FF;
-  --text: #111111;
-  --text-muted: #6B7280;
-  --border: #E5E7EB;
-  --bg: #FFFFFF;
-  --bg-section: #F9FAFB;
+  --accent: #818CF8;
+  --accent-light: rgba(129,140,248,0.12);
+  --text: #F3F4F6;
+  --text-muted: #9CA3AF;
+  --border: #2A2A35;
+  --bg: #14141A;
+  --bg-section: #0F0F14;
 }
 
 html { scroll-behavior: smooth; }
@@ -32,7 +32,7 @@ nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   display: flex; justify-content: space-between; align-items: center;
   padding: 0 48px; height: 64px;
-  background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+  background: rgba(20,20,26,0.88); backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
 .nav-name {
@@ -72,7 +72,7 @@ h1 {
   text-decoration: none; border-radius: 4px;
   transition: background 0.2s, transform 0.2s;
 }
-.hero-cta:hover { background: #3730a3; transform: translateY(-1px); }
+.hero-cta:hover { background: #6366F1; transform: translateY(-1px); }
 #cursor {
   display: inline-block; width: 3px; height: 0.85em;
   background: var(--accent); vertical-align: middle; margin-left: 2px;
@@ -95,25 +95,41 @@ h2 {
 
 /* ABOUT */
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; max-width: 860px; }
-.about-text { font-size: 17px; font-weight: 300; color: #374151; line-height: 1.75; }
+.about-text { font-size: 17px; font-weight: 300; color: #C4C4CC; line-height: 1.75; }
 .about-info dt {
   font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px;
 }
 .about-info dd { font-size: 15px; margin-bottom: 20px; }
 
-/* SKILLS */
-.skills-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 16px; max-width: 860px;
+/* SKILLS TABLE */
+.skills-table-wrap { max-width: 860px; overflow-x: auto; }
+.skills-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.skills-table thead th {
+  text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--text-muted);
+  padding: 0 16px 12px 0; border-bottom: 1px solid var(--border);
 }
-.skill-item {
-  display: flex; align-items: center; gap: 12px; padding: 14px 18px;
-  background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
-  font-size: 14px; font-weight: 500; transition: border-color 0.2s, box-shadow 0.2s;
+.skills-table thead th:first-child { padding-left: 0; }
+.skills-table tbody td {
+  padding: 14px 16px 14px 0; border-bottom: 1px solid var(--border);
+  vertical-align: middle;
 }
-.skill-item:hover { border-color: var(--accent); box-shadow: 0 2px 8px rgba(79,70,229,0.08); }
-.skill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+.skills-table tbody tr:last-child td { border-bottom: none; }
+.skills-table tbody tr { transition: background 0.15s; }
+.skills-table tbody tr:hover { background: rgba(129,140,248,0.06); }
+.skill-name { font-weight: 600; white-space: nowrap; }
+.skill-category {
+  font-size: 11px; color: var(--text-muted); white-space: nowrap;
+}
+.skill-bar-track {
+  width: 100%; max-width: 160px; height: 6px; background: var(--border);
+  border-radius: 3px; overflow: hidden;
+}
+.skill-bar-fill { height: 100%; background: var(--accent); border-radius: 3px; }
+.skill-level-label {
+  font-size: 12px; color: var(--text-muted); white-space: nowrap; min-width: 90px;
+}
 
 /* PROJECTS */
 .projects-grid {
@@ -125,7 +141,7 @@ h2 {
   padding: 28px 28px 28px 0; display: flex; overflow: hidden; position: relative;
   transition: box-shadow 0.25s, transform 0.25s;
 }
-.project-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-2px); }
+.project-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.4); transform: translateY(-2px); }
 .card-bar {
   width: 4px; background: var(--border); flex-shrink: 0; border-radius: 4px;
   margin: 0 24px 0 0; transition: background 0.2s; align-self: stretch;
@@ -147,18 +163,44 @@ h2 {
 .card-links { display: flex; gap: 12px; margin-top: 16px; }
 .card-link { font-size: 13px; font-weight: 500; color: var(--accent); text-decoration: none; }
 .card-link:hover { text-decoration: underline; }
+.project-card.wide { grid-column: 1 / -1; }
 
-/* EXPERIENCE */
-.exp-list { max-width: 680px; }
-.exp-item { display: flex; gap: 32px; margin-bottom: 48px; }
-.exp-date {
-  font-size: 13px; color: var(--text-muted); white-space: nowrap;
-  padding-top: 3px; min-width: 120px; font-weight: 500;
+/* EXPERIENCE TABLE */
+.exp-table-wrap { max-width: 860px; overflow-x: auto; }
+.exp-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.exp-table thead th {
+  text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--text-muted);
+  padding: 0 16px 12px 0; border-bottom: 1px solid var(--border);
 }
-.exp-role { font-weight: 600; font-size: 16px; margin-bottom: 2px; }
-.exp-org { font-size: 14px; color: var(--accent); margin-bottom: 8px; }
-.exp-desc { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
-.exp-desc li { margin-left: 16px; margin-bottom: 4px; }
+.exp-table thead th:first-child { padding-left: 0; }
+.exp-table tbody td {
+  padding: 18px 16px 18px 0; border-bottom: 1px solid var(--border);
+  vertical-align: top; font-size: 14px;
+}
+.exp-table tbody td:first-child { padding-left: 0; }
+.exp-table tbody tr:last-child td { border-bottom: none; }
+.exp-table tbody tr:hover { background: rgba(129,140,248,0.06); }
+.exp-table-date { color: var(--text-muted); white-space: nowrap; font-size: 13px; }
+.exp-table-role { font-weight: 600; }
+.exp-table-org { color: var(--accent); font-size: 13px; margin-top: 2px; }
+.exp-table-impact { color: var(--text-muted); line-height: 1.6; }
+.impact-num { font-weight: 700; color: var(--text); }
+
+/* PROJECT RESULTS TABLE (inside cards) */
+.results-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 13px; }
+.results-table th {
+  text-align: left; font-size: 10px; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--text-muted);
+  padding: 0 10px 6px 0; border-bottom: 1px solid var(--border);
+}
+.results-table td {
+  padding: 8px 10px 8px 0; border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+}
+.results-table tr:last-child td { border-bottom: none; }
+.results-table .result-best { color: var(--accent); font-weight: 700; }
+.results-table .model-name { color: var(--text); font-weight: 500; }
 
 /* AWARDS */
 .awards-list { max-width: 680px; }
@@ -185,7 +227,7 @@ h2 {
 }
 .contact-btn:hover { border-color: var(--accent); color: var(--accent); }
 .contact-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-.contact-btn.primary:hover { background: #3730a3; border-color: #3730a3; color: #fff; }
+.contact-btn.primary:hover { background: #6366F1; border-color: #6366F1; color: #fff; }
 
 /* FOOTER */
 footer {
@@ -263,19 +305,26 @@ footer {
   <div class="fade-in">
     <p class="section-label">Skills</p>
     <h2>Technical Stack</h2>
-    <div class="skills-grid">
-      <div class="skill-item"><span class="skill-dot"></span>Python</div>
-      <div class="skill-item"><span class="skill-dot"></span>pandas / NumPy</div>
-      <div class="skill-item"><span class="skill-dot"></span>scikit-learn</div>
-      <div class="skill-item"><span class="skill-dot"></span>PyTorch / TensorFlow</div>
-      <div class="skill-item"><span class="skill-dot"></span>XGBoost</div>
-      <div class="skill-item"><span class="skill-dot"></span>SQL / PostgreSQL</div>
-      <div class="skill-item"><span class="skill-dot"></span>Tableau</div>
-      <div class="skill-item"><span class="skill-dot"></span>Excel (Advanced)</div>
-      <div class="skill-item"><span class="skill-dot"></span>AWS (EC2, S3)</div>
-      <div class="skill-item"><span class="skill-dot"></span>Linux / Bash</div>
-      <div class="skill-item"><span class="skill-dot"></span>Git / GitHub</div>
-      <div class="skill-item"><span class="skill-dot"></span>Java / C/C++</div>
+    <div class="skills-table-wrap">
+      <table class="skills-table">
+        <thead>
+          <tr><th>Skill</th><th>Category</th><th>Proficiency</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="skill-name">Python</td><td class="skill-category">Language</td><td><div class="skill-bar-track"><div class="skill-bar-fill" style="width:95%"></div></div></td><td class="skill-level-label">Advanced</td></tr>
+          <tr><td class="skill-name">SQL</td><td class="skill-category">Language</td><td><div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div></td><td class="skill-level-label">Advanced</td></tr>
+          <tr><td class="skill-name">scikit-learn</td><td class="skill-category">ML Framework</td><td><div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div></td><td class="skill-level-label">Advanced</td></tr>
+          <tr><td class="skill-name">PyTorch / TensorFlow</td><td class="skill-category">ML Framework</td><td><div class="skill-bar-track"><div class="skill-bar-fill" style="width:78%"></div></div></td><td class="skill-level-label">Proficient</td></tr>
+          <tr><td class="skill-name">XGBoost</td><td class="skill-category">ML Framework</td><td><div class="skill-bar-track"><div class="skill-bar-fill" style="width:80%"></div></div></td><td class="skill-level-label">Proficient</td></tr>
+          <tr><td class="skill-name">Tableau</td><td class="skill-category">Visualization</td><td><div class="skill-bar-track"><div class="skill-bar-fill" style="width:82%"></div></div></td><td class="skill-level-label">Proficient</td></tr>
+          <tr><td class="skill-name">Excel</td><td class="skill-category">Analysis</td><td><div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div></td><td class="skill-level-label">Advanced</td></tr>
+          <tr><td class="skill-name">AWS (EC2, S3)</td><td class="skill-category">Cloud</td><td><div class="skill-bar-track"><div class="skill-bar-fill" style="width:65%"></div></div></td><td class="skill-level-label">Working</td></tr>
+          <tr><td class="skill-name">PostgreSQL</td><td class="skill-category">Database</td><td><div class="skill-bar-track"><div class="skill-bar-fill" style="width:75%"></div></div></td><td class="skill-level-label">Proficient</td></tr>
+          <tr><td class="skill-name">Linux / Bash</td><td class="skill-category">Systems</td><td><div class="skill-bar-track"><div class="skill-bar-fill" style="width:75%"></div></div></td><td class="skill-level-label">Proficient</td></tr>
+          <tr><td class="skill-name">Git / GitHub</td><td class="skill-category">Tooling</td><td><div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div></td><td class="skill-level-label">Advanced</td></tr>
+          <tr><td class="skill-name">Java / C / C++</td><td class="skill-category">Language</td><td><div class="skill-bar-track"><div class="skill-bar-fill" style="width:60%"></div></div></td><td class="skill-level-label">Working</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
@@ -343,12 +392,20 @@ footer {
         </div>
       </div>
 
-      <div class="project-card">
+      <div class="project-card wide">
         <div class="card-bar"></div>
         <div class="card-content">
           <span class="card-tag">Astrodynamics · ML</span>
           <h3 class="card-title">SGP4 Residual Modeling for Satellite Orbit Prediction</h3>
-          <p class="card-desc">Applied ML to correct systematic along-track errors in the SGP4 propagator for the Hubble Space Telescope using 10 years of TLE records. Trained Linear Regression, XGBoost, and Random Forest models on 30-day in-track residuals in the RIC frame. XGBoost reduced worst-case (p95) error by ~50 km; linear regression achieved the most reliable win rate at 54.4%.</p>
+          <p class="card-desc">Applied ML to correct systematic along-track errors in the SGP4 propagator for the Hubble Space Telescope using 10 years of TLE records. Models predicted 30-day in-track position residuals in the RIC frame, evaluated on metrics relevant to operations rather than raw accuracy.</p>
+          <table class="results-table">
+            <thead><tr><th>Model</th><th>Win Rate</th><th>Median Error Gain</th><th>p95 Error Reduction</th></tr></thead>
+            <tbody>
+              <tr><td class="model-name">Linear Regression</td><td class="result-best">54.4%</td><td>~6 km</td><td>Slight degradation</td></tr>
+              <tr><td class="model-name">XGBoost</td><td>&lt;50%</td><td>Comparable</td><td class="result-best">~50 km</td></tr>
+              <tr><td class="model-name">Random Forest</td><td>50.5%</td><td>Comparable</td><td class="result-best">~50 km</td></tr>
+            </tbody>
+          </table>
           <div class="card-tech">
             <span class="tech-pill">Python</span>
             <span class="tech-pill">XGBoost</span>
@@ -363,12 +420,21 @@ footer {
         </div>
       </div>
 
-      <div class="project-card">
+      <div class="project-card wide">
         <div class="card-bar"></div>
         <div class="card-content">
           <span class="card-tag">NLP · Classification</span>
           <h3 class="card-title">Email Intent Classification System</h3>
-          <p class="card-desc">Classified Enron emails into four intent categories across multiple models. A TF-IDF trigram + Logistic Regression pipeline achieved 67% test accuracy — outperforming BERT (61%) and the majority-class baseline (41%). Includes n-gram hyperparameter tuning, 95% confidence intervals, and confusion matrix analysis.</p>
+          <p class="card-desc">Classified Enron emails into four intent categories (Informational, Personal, Request, Schedule), systematically comparing baselines against tuned classical and transformer-based models.</p>
+          <table class="results-table">
+            <thead><tr><th>Model</th><th>Test Accuracy</th><th>95% CI</th></tr></thead>
+            <tbody>
+              <tr><td class="model-name">Majority Class</td><td>41.0%</td><td>—</td></tr>
+              <tr><td class="model-name">Logistic Regression</td><td>59.0%</td><td>[49.4, 68.6]</td></tr>
+              <tr><td class="model-name">BERT</td><td>61.0%</td><td>[51.4, 70.6]</td></tr>
+              <tr><td class="model-name">TF-IDF Trigram + LogReg</td><td class="result-best">67.0%</td><td>[57.8, 76.2]</td></tr>
+            </tbody>
+          </table>
           <div class="card-tech">
             <span class="tech-pill">Python</span>
             <span class="tech-pill">scikit-learn</span>
@@ -391,44 +457,38 @@ footer {
   <div class="fade-in">
     <p class="section-label">Experience</p>
     <h2>Where I've worked</h2>
-    <div class="exp-list">
-
-      <div class="exp-item">
-        <div class="exp-date">Jan 2026 – Present</div>
-        <div class="exp-body">
-          <div class="exp-role">Data Analyst Intern (AI/ML)</div>
-          <div class="exp-org">IONSIGHT · Berkeley, CA</div>
-          <ul class="exp-desc">
-            <li>Engineered an end-to-end ETL pipeline in Python on Linux ingesting 10K+ real-time sensor/log data streams, improving anomaly detection accuracy by 17%.</li>
-            <li>Built and productionalized ML models for classification of abnormal patterns in large-scale noisy data, cutting false positives by 20%.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-date">Dec 2025 – Jan 2026</div>
-        <div class="exp-body">
-          <div class="exp-role">Finance Analyst</div>
-          <div class="exp-org">Chesley Asset · Seoul, Korea</div>
-          <ul class="exp-desc">
-            <li>Modeled 8+ tech/software companies (e.g., Figma) — translating financial statements into investment theses and buy/hold memos.</li>
-            <li>Built comparable-company and KPI datasets in Excel, cutting analysis turnaround time by ~30%.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-date">May 2025 – Dec 2025</div>
-        <div class="exp-body">
-          <div class="exp-role">Data Analyst</div>
-          <div class="exp-org">BioJect · Berkeley, CA</div>
-          <ul class="exp-desc">
-            <li>Analyzed 120+ FDA 510(k) filings and 200+ hospital procurement records in Python & SQL to estimate TAM/SAM/SOM and deliver a market-entry risk analysis.</li>
-            <li>Developed 6+ financial models in Excel, improving cost projection accuracy ~25% and shaping the company's pricing roadmap.</li>
-          </ul>
-        </div>
-      </div>
-
+    <div class="exp-table-wrap">
+      <table class="exp-table">
+        <thead>
+          <tr><th>Period</th><th>Role & Organization</th><th>Key Impact</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="exp-table-date">Jan 2026 – Present</td>
+            <td>
+              <div class="exp-table-role">Data Analyst Intern (AI/ML)</div>
+              <div class="exp-table-org">IONSIGHT · Berkeley, CA</div>
+            </td>
+            <td class="exp-table-impact">Engineered an end-to-end ETL pipeline ingesting <span class="impact-num">10K+</span> real-time sensor/log streams, improving anomaly detection accuracy by <span class="impact-num">17%</span>. Productionalized ML classification models, cutting false positives by <span class="impact-num">20%</span>.</td>
+          </tr>
+          <tr>
+            <td class="exp-table-date">Dec 2025 – Jan 2026</td>
+            <td>
+              <div class="exp-table-role">Finance Analyst</div>
+              <div class="exp-table-org">Chesley Asset · Seoul, Korea</div>
+            </td>
+            <td class="exp-table-impact">Modeled <span class="impact-num">8+</span> tech/software companies (e.g., Figma) into investment theses and buy/hold memos. Built comparable-company datasets in Excel, cutting analysis turnaround time by <span class="impact-num">~30%</span>.</td>
+          </tr>
+          <tr>
+            <td class="exp-table-date">May 2025 – Dec 2025</td>
+            <td>
+              <div class="exp-table-role">Data Analyst</div>
+              <div class="exp-table-org">BioJect · Berkeley, CA</div>
+            </td>
+            <td class="exp-table-impact">Analyzed <span class="impact-num">120+</span> FDA filings and <span class="impact-num">200+</span> hospital procurement records to estimate TAM/SAM/SOM. Developed financial models improving cost projection accuracy by <span class="impact-num">~25%</span>.</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>

@@ -3,15 +3,28 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Euisuk Nha — Portfolio</title>
+<title>Euisuk Nha — Data Scientist & ML Engineer Portfolio</title>
+<meta name="description" content="Euisuk (Jack) Nha — UC Berkeley Data Science graduate. Portfolio of machine learning, analytics, and data engineering projects including satellite orbit prediction, NLP classification, and ETL pipelines." />
+<meta name="author" content="Euisuk Nha" />
+<link rel="canonical" href="https://nes3152.github.io/" />
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Euisuk Nha — Data Scientist & ML Engineer" />
+<meta property="og:description" content="Portfolio of ML, analytics, and data engineering projects by a UC Berkeley Data Science graduate." />
+<meta property="og:url" content="https://nes3152.github.io/" />
+<meta name="twitter:card" content="summary" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<!-- Async font load: avoids render-blocking (~1.6s FCP/LCP savings) -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --accent: #818CF8;
+  --accent: #A5B4FC;              /* lighter indigo: 7:1+ on dark bg for text/links */
+  --accent-strong: #5850EC;       /* darker indigo: 4.5:1+ with white text on buttons */
+  --accent-strong-hover: #4338CA;
   --accent-light: rgba(129,140,248,0.12);
   --text: #F3F4F6;
   --text-muted: #9CA3AF;
@@ -21,6 +34,10 @@
 }
 
 html { scroll-behavior: smooth; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
 body {
   font-family: 'Inter', sans-serif;
   color: var(--text); background: var(--bg);
@@ -67,12 +84,12 @@ h1 {
 }
 .hero-cta {
   display: inline-flex; align-items: center; gap: 8px;
-  padding: 12px 28px; background: var(--accent); color: #fff;
+  padding: 12px 28px; background: var(--accent-strong); color: #fff;
   font-size: 14px; font-weight: 500; letter-spacing: 0.04em;
   text-decoration: none; border-radius: 4px;
   transition: background 0.2s, transform 0.2s;
 }
-.hero-cta:hover { background: #6366F1; transform: translateY(-1px); }
+.hero-cta:hover { background: var(--accent-strong-hover); transform: translateY(-1px); }
 #cursor {
   display: inline-block; width: 3px; height: 0.85em;
   background: var(--accent); vertical-align: middle; margin-left: 2px;
@@ -126,7 +143,7 @@ h2 {
   width: 100%; max-width: 160px; height: 6px; background: var(--border);
   border-radius: 3px; overflow: hidden;
 }
-.skill-bar-fill { height: 100%; background: var(--accent); border-radius: 3px; }
+.skill-bar-fill { height: 100%; background: var(--accent-strong); border-radius: 3px; }
 .skill-level-label {
   font-size: 12px; color: var(--text-muted); white-space: nowrap; min-width: 90px;
 }
@@ -226,8 +243,8 @@ h2 {
   text-decoration: none; transition: border-color 0.2s, color 0.2s;
 }
 .contact-btn:hover { border-color: var(--accent); color: var(--accent); }
-.contact-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-.contact-btn.primary:hover { background: #6366F1; border-color: #6366F1; color: #fff; }
+.contact-btn.primary { background: var(--accent-strong); color: #fff; border-color: var(--accent-strong); }
+.contact-btn.primary:hover { background: var(--accent-strong-hover); border-color: var(--accent-strong-hover); color: #fff; }
 
 /* FOOTER */
 footer {
@@ -256,7 +273,7 @@ footer {
 <body>
 
 <!-- NAV -->
-<nav>
+<nav aria-label="Primary">
   <a href="#hero" class="nav-name">Euisuk Nha</a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
@@ -267,13 +284,15 @@ footer {
   </ul>
 </nav>
 
+<main>
+
 <!-- HERO -->
-<div id="hero">
+<section id="hero" aria-label="Introduction">
   <p class="hero-label">Portfolio</p>
-  <h1><span id="typed-name"></span><span id="cursor"></span></h1>
-  <p class="hero-sub">Data Science student at UC Berkeley building ML pipelines, analytics systems, and data-driven products.</p>
+  <h1><span id="typed-name">Euisuk Nha</span><span id="cursor" aria-hidden="true"></span></h1>
+  <p class="hero-sub">Data Science graduate at UC Berkeley building ML pipelines, analytics systems, and data-driven products.</p>
   <a href="#projects" class="hero-cta">View Projects →</a>
-</div>
+</section>
 
 <!-- ABOUT -->
 <section id="about">
@@ -308,7 +327,7 @@ footer {
     <div class="skills-table-wrap">
       <table class="skills-table">
         <thead>
-          <tr><th>Skill</th><th>Category</th><th>Proficiency</th><th></th></tr>
+          <tr><th scope="col">Skill</th><th scope="col">Category</th><th scope="col">Proficiency</th><th scope="col"><span class="visually-hidden">Level</span></th></tr>
         </thead>
         <tbody>
           <tr><td class="skill-name">Python</td><td class="skill-category">Language</td><td><div class="skill-bar-track"><div class="skill-bar-fill" style="width:95%"></div></div></td><td class="skill-level-label">Advanced</td></tr>
@@ -341,7 +360,7 @@ footer {
         <div class="card-content">
           <span class="card-tag">Data Structures · NLP</span>
           <h3 class="card-title">NGram Frequency Analyzer</h3>
-          <p class="card-desc">Ported a Java data structures implementation to Python, rebuilding TimeSeries and NGramMap components on pandas for vectorized large-scale text processing with sub-millisecond query performance. Extended with peak-year detection, growth rate calculation, Pearson correlation matrix, and 5-year moving average — visualized via an interactive Matplotlib dashboard.</p>
+          <p class="card-desc">Refactored a Java data-structures codebase into modular Python components (TimeSeries, NGramMap) on pandas, applying clean design and vectorization to achieve sub-millisecond queries across multi-year corpora. Extended the system with statistical features — peak-year detection, growth-rate calculation, Pearson correlation matrix, and 5-year moving-average smoothing — visualized via an interactive Matplotlib dashboard.</p>
           <div class="card-tech">
             <span class="tech-pill">Python</span>
             <span class="tech-pill">pandas</span>
@@ -359,7 +378,7 @@ footer {
         <div class="card-content">
           <span class="card-tag">SQL · Analytics</span>
           <h3 class="card-title">E-Commerce Customer & Sales Analytics</h3>
-          <p class="card-desc">Queried 500K+ transaction rows using advanced SQL (CTEs, window functions, subqueries) to build a cohort retention and RFM segmentation data product — isolating a high-value 15% cohort driving the majority of repeat revenue. Shipped an executive Tableau dashboard surfacing upsell opportunities that prioritized marketing spend.</p>
+          <p class="card-desc">Queried 500K+ transaction rows with advanced SQL (CTEs, window functions, subqueries) to build a cohort-retention and RFM segmentation data product, isolating a high-value 15% cohort driving most repeat revenue and surfacing upsell opportunities via an executive Tableau dashboard.</p>
           <div class="card-tech">
             <span class="tech-pill">SQL</span>
             <span class="tech-pill">Python</span>
@@ -378,7 +397,7 @@ footer {
         <div class="card-content">
           <span class="card-tag">ML · Recommender System</span>
           <h3 class="card-title">Healthy Recipe Recommender</h3>
-          <p class="card-desc">Designed a Python filtering pipeline applying calorie thresholds and ingredient frequency analysis to remove noisy outliers. Trained Random Forest, KMeans, and a PyTorch neural classifier with PCA and t-SNE — clustering 5K+ recipes into interpretable health-based groupings validated against nutritional labels.</p>
+          <p class="card-desc">Architected and trained a multi-layer PyTorch neural network (with PCA/t-SNE dimensionality reduction), benchmarking against Random Forest and K-Means baselines to classify 5K+ recipes into health-based groupings validated against nutritional labels. Built a Python preprocessing pipeline (calorie thresholds, ingredient-frequency analysis) to clean noisy tabular data and engineer features for training.</p>
           <div class="card-tech">
             <span class="tech-pill">Python</span>
             <span class="tech-pill">PyTorch</span>
@@ -399,7 +418,7 @@ footer {
           <h3 class="card-title">SGP4 Residual Modeling for Satellite Orbit Prediction</h3>
           <p class="card-desc">Applied ML to correct systematic along-track errors in the SGP4 propagator for the Hubble Space Telescope using 10 years of TLE records. Models predicted 30-day in-track position residuals in the RIC frame, evaluated on metrics relevant to operations rather than raw accuracy.</p>
           <table class="results-table">
-            <thead><tr><th>Model</th><th>Win Rate</th><th>Median Error Gain</th><th>p95 Error Reduction</th></tr></thead>
+            <thead><tr><th scope="col">Model</th><th scope="col">Win Rate</th><th scope="col">Median Error Gain</th><th scope="col">p95 Error Reduction</th></tr></thead>
             <tbody>
               <tr><td class="model-name">Linear Regression</td><td class="result-best">54.4%</td><td>~6 km</td><td>Slight degradation</td></tr>
               <tr><td class="model-name">XGBoost</td><td>&lt;50%</td><td>Comparable</td><td class="result-best">~50 km</td></tr>
@@ -427,7 +446,7 @@ footer {
           <h3 class="card-title">Email Intent Classification System</h3>
           <p class="card-desc">Classified Enron emails into four intent categories (Informational, Personal, Request, Schedule), systematically comparing baselines against tuned classical and transformer-based models.</p>
           <table class="results-table">
-            <thead><tr><th>Model</th><th>Test Accuracy</th><th>95% CI</th></tr></thead>
+            <thead><tr><th scope="col">Model</th><th scope="col">Test Accuracy</th><th scope="col">95% CI</th></tr></thead>
             <tbody>
               <tr><td class="model-name">Majority Class</td><td>41.0%</td><td>—</td></tr>
               <tr><td class="model-name">Logistic Regression</td><td>59.0%</td><td>[49.4, 68.6]</td></tr>
@@ -460,16 +479,16 @@ footer {
     <div class="exp-table-wrap">
       <table class="exp-table">
         <thead>
-          <tr><th>Period</th><th>Role & Organization</th><th>Key Impact</th></tr>
+          <tr><th scope="col">Period</th><th scope="col">Role & Organization</th><th scope="col">Key Impact</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td class="exp-table-date">Jan 2026 – Present</td>
+            <td class="exp-table-date">Jan 2026 – Jun 2026</td>
             <td>
               <div class="exp-table-role">Data Analyst Intern (AI/ML)</div>
               <div class="exp-table-org">IONSIGHT · Berkeley, CA</div>
             </td>
-            <td class="exp-table-impact">Engineered an end-to-end ETL pipeline ingesting <span class="impact-num">10K+</span> real-time sensor/log streams, improving anomaly detection accuracy by <span class="impact-num">17%</span>. Productionalized ML classification models, cutting false positives by <span class="impact-num">20%</span>.</td>
+            <td class="exp-table-impact">Engineered an end-to-end ETL pipeline ingesting <span class="impact-num">10K+</span> real-time sensor/log streams, improving anomaly detection accuracy by <span class="impact-num">17%</span>. Automated analysis and reporting workflows with LLM-based extraction, cutting manual processing time <span class="impact-num">40%</span>.</td>
           </tr>
           <tr>
             <td class="exp-table-date">Dec 2025 – Jan 2026</td>
@@ -503,7 +522,7 @@ footer {
         <div class="award-icon">🎙️</div>
         <div>
           <div class="award-name">Vice President — KOJOBS Club</div>
-          <div class="award-meta">UC Berkeley · Aug 2024 – Present · Delivered 6+ career workshops to 100+ student attendees</div>
+          <div class="award-meta">UC Berkeley · Aug 2024 – Present · Delivered 6+ career workshops to 100+ student attendees; streamlined executive-team communication, improving event prep efficiency ~20%</div>
         </div>
       </div>
       <div class="award-item">
@@ -531,6 +550,8 @@ footer {
   </div>
 </section>
 
+</main>
+
 <!-- FOOTER -->
 <footer>
   <span>© 2026 Euisuk Nha</span>
@@ -538,16 +559,22 @@ footer {
 </footer>
 
 <script>
-  const name = 'Euisuk Nha';
-  let i = 0;
+  // Typing effect: h1 already contains the real name for SEO/screen readers.
+  // Only animate when motion is allowed; otherwise leave the static name in place.
   const el = document.getElementById('typed-name');
-  function type() {
-    if (i <= name.length) {
-      el.textContent = name.slice(0, i++);
-      setTimeout(type, i === 1 ? 500 : 80);
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (el && !prefersReducedMotion) {
+    const name = el.textContent;
+    let i = 0;
+    el.textContent = '';
+    function type() {
+      if (i <= name.length) {
+        el.textContent = name.slice(0, i++);
+        setTimeout(type, i === 1 ? 500 : 80);
+      }
     }
+    setTimeout(type, 400);
   }
-  setTimeout(type, 400);
 
   const observer = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });

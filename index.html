@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <!-- Async font load: avoids render-blocking (~1.6s FCP/LCP savings) -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" onerror="this.onerror=null;console.warn('Google Fonts stylesheet failed to load; falling back to system fonts.')" />
 <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -269,6 +269,11 @@ footer {
   .fade-in { opacity: 1; transform: none; transition: none; }
 }
 </style>
+<!-- Without JS the reveal animation never runs, so content must not start hidden. -->
+<noscript><style>
+  .fade-in { opacity: 1; transform: none; transition: none; }
+  #cursor { display: none; }
+</style></noscript>
 </head>
 <body>
 
@@ -559,27 +564,73 @@ footer {
 </footer>
 
 <script>
+  // Reveal every .fade-in element immediately. Used as the fallback whenever the
+  // scroll-driven reveal cannot run, so a script failure never leaves the page blank.
+  function revealAllSections() {
+    document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
+  }
+
   // Typing effect: h1 already contains the real name for SEO/screen readers.
   // Only animate when motion is allowed; otherwise leave the static name in place.
-  const el = document.getElementById('typed-name');
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (el && !prefersReducedMotion) {
+  function initTypingEffect() {
+    const el = document.getElementById('typed-name');
+    const cursor = document.getElementById('cursor');
+    const prefersReducedMotion = typeof window.matchMedia === 'function'
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!el || prefersReducedMotion) return;
+
     const name = el.textContent;
     let i = 0;
     el.textContent = '';
     function type() {
-      if (i <= name.length) {
-        el.textContent = name.slice(0, i++);
-        setTimeout(type, i === 1 ? 500 : 80);
+      try {
+        if (i <= name.length) {
+          el.textContent = name.slice(0, i++);
+          setTimeout(type, i === 1 ? 500 : 80);
+        }
+      } catch (err) {
+        // Never leave the heading half-typed with a blinking cursor.
+        el.textContent = name;
+        if (cursor) cursor.style.display = 'none';
+        console.error('Typing effect failed; showing full name.', err);
       }
     }
     setTimeout(type, 400);
   }
 
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  function initScrollReveal() {
+    if (typeof IntersectionObserver !== 'function') {
+      console.warn('IntersectionObserver unsupported; revealing all sections immediately.');
+      revealAllSections();
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  }
+
+  try {
+    initTypingEffect();
+  } catch (err) {
+    console.error('Failed to initialize the typing effect.', err);
+  }
+
+  try {
+    initScrollReveal();
+  } catch (err) {
+    console.error('Failed to initialize scroll reveal; showing all sections.', err);
+    revealAllSections();
+  }
+
+  // Last-resort net: any uncaught error must not leave sections stuck at opacity 0.
+  window.addEventListener('error', event => {
+    console.error('Uncaught page error; ensuring all sections are visible.', event.error || event.message);
+    revealAllSections();
+  });
+  window.addEventListener('unhandledrejection', event => {
+    console.error('Unhandled promise rejection on page.', event.reason);
+  });
 </script>
 </body>
 </html>

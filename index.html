@@ -31,6 +31,8 @@
   --border: #2A2A35;
   --bg: #14141A;
   --bg-section: #0F0F14;
+  --row-hover: rgba(129,140,248,0.06);
+  --content-max: 860px;
 }
 
 html { scroll-behavior: smooth; }
@@ -43,6 +45,37 @@ body {
   color: var(--text); background: var(--bg);
   font-size: 16px; line-height: 1.6;
 }
+
+/* BUTTONS */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 24px; border: 0 solid transparent; border-radius: 4px;
+  font-size: 14px; font-weight: 500; text-decoration: none;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+}
+.btn-bordered { border-width: 1px; }
+.btn-outline { border-width: 1px; border-color: var(--border); color: var(--text); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.btn-primary { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+.btn-primary:hover {
+  background: var(--accent-strong-hover);
+  border-color: var(--accent-strong-hover); color: #fff;
+}
+
+/* TABLES */
+.table-wrap { max-width: var(--content-max); overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.data-table thead th {
+  text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--text-muted);
+  padding: 0 16px 12px 0; border-bottom: 1px solid var(--border);
+}
+.data-table tbody td {
+  padding: 14px 16px 14px 0; border-bottom: 1px solid var(--border);
+}
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table.row-hover tbody tr { transition: background 0.15s; }
+.data-table.row-hover tbody tr:hover { background: var(--row-hover); }
 
 /* NAV */
 nav {
@@ -82,14 +115,8 @@ h1 {
   font-size: 18px; font-weight: 300; color: var(--text-muted);
   max-width: 520px; line-height: 1.7; margin-bottom: 40px;
 }
-.hero-cta {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 12px 28px; background: var(--accent-strong); color: #fff;
-  font-size: 14px; font-weight: 500; letter-spacing: 0.04em;
-  text-decoration: none; border-radius: 4px;
-  transition: background 0.2s, transform 0.2s;
-}
-.hero-cta:hover { background: var(--accent-strong-hover); transform: translateY(-1px); }
+.hero-cta { padding: 12px 28px; letter-spacing: 0.04em; }
+.hero-cta:hover { transform: translateY(-1px); }
 #cursor {
   display: inline-block; width: 3px; height: 0.85em;
   background: var(--accent); vertical-align: middle; margin-left: 2px;
@@ -111,7 +138,7 @@ h2 {
 }
 
 /* ABOUT */
-.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; max-width: 860px; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; max-width: var(--content-max); }
 .about-text { font-size: 17px; font-weight: 300; color: #C4C4CC; line-height: 1.75; }
 .about-info dt {
   font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
@@ -120,21 +147,6 @@ h2 {
 .about-info dd { font-size: 15px; margin-bottom: 20px; }
 
 /* SKILLS TABLE */
-.skills-table-wrap { max-width: 860px; overflow-x: auto; }
-.skills-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.skills-table thead th {
-  text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--text-muted);
-  padding: 0 16px 12px 0; border-bottom: 1px solid var(--border);
-}
-.skills-table thead th:first-child { padding-left: 0; }
-.skills-table tbody td {
-  padding: 14px 16px 14px 0; border-bottom: 1px solid var(--border);
-  vertical-align: middle;
-}
-.skills-table tbody tr:last-child td { border-bottom: none; }
-.skills-table tbody tr { transition: background 0.15s; }
-.skills-table tbody tr:hover { background: rgba(129,140,248,0.06); }
 .skill-name { font-weight: 600; white-space: nowrap; }
 .skill-category {
   font-size: 11px; color: var(--text-muted); white-space: nowrap;
@@ -151,7 +163,7 @@ h2 {
 /* PROJECTS */
 .projects-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 24px; max-width: 860px;
+  gap: 24px; max-width: var(--content-max);
 }
 .project-card {
   background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
@@ -183,41 +195,19 @@ h2 {
 .project-card.wide { grid-column: 1 / -1; }
 
 /* EXPERIENCE TABLE */
-.exp-table-wrap { max-width: 860px; overflow-x: auto; }
-.exp-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.exp-table thead th {
-  text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--text-muted);
-  padding: 0 16px 12px 0; border-bottom: 1px solid var(--border);
-}
-.exp-table thead th:first-child { padding-left: 0; }
-.exp-table tbody td {
-  padding: 18px 16px 18px 0; border-bottom: 1px solid var(--border);
-  vertical-align: top; font-size: 14px;
-}
-.exp-table tbody td:first-child { padding-left: 0; }
-.exp-table tbody tr:last-child td { border-bottom: none; }
-.exp-table tbody tr:hover { background: rgba(129,140,248,0.06); }
-.exp-table-date { color: var(--text-muted); white-space: nowrap; font-size: 13px; }
+.exp-table tbody td { padding: 18px 16px 18px 0; vertical-align: top; }
+.exp-table-date { color: var(--text-muted); white-space: nowrap; }
 .exp-table-role { font-weight: 600; }
 .exp-table-org { color: var(--accent); font-size: 13px; margin-top: 2px; }
 .exp-table-impact { color: var(--text-muted); line-height: 1.6; }
 .impact-num { font-weight: 700; color: var(--text); }
 
 /* PROJECT RESULTS TABLE (inside cards) */
-.results-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 13px; }
-.results-table th {
-  text-align: left; font-size: 10px; font-weight: 600; letter-spacing: 0.06em;
-  text-transform: uppercase; color: var(--text-muted);
-  padding: 0 10px 6px 0; border-bottom: 1px solid var(--border);
-}
-.results-table td {
-  padding: 8px 10px 8px 0; border-bottom: 1px solid var(--border);
-  color: var(--text-muted);
-}
-.results-table tr:last-child td { border-bottom: none; }
-.results-table .result-best { color: var(--accent); font-weight: 700; }
-.results-table .model-name { color: var(--text); font-weight: 500; }
+.results-table { margin-bottom: 16px; font-size: 13px; }
+.results-table thead th { font-size: 10px; letter-spacing: 0.06em; padding: 0 10px 6px 0; }
+.results-table tbody td { padding: 8px 10px 8px 0; color: var(--text-muted); }
+.results-table tbody td.result-best { color: var(--accent); font-weight: 700; }
+.results-table tbody td.model-name { color: var(--text); font-weight: 500; }
 
 /* AWARDS */
 .awards-list { max-width: 680px; }
@@ -236,15 +226,6 @@ h2 {
   max-width: 460px; line-height: 1.7; margin-bottom: 40px;
 }
 .contact-links { display: flex; flex-wrap: wrap; gap: 16px; }
-.contact-btn {
-  display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px;
-  border: 1px solid var(--border); border-radius: 4px;
-  font-size: 14px; font-weight: 500; color: var(--text);
-  text-decoration: none; transition: border-color 0.2s, color 0.2s;
-}
-.contact-btn:hover { border-color: var(--accent); color: var(--accent); }
-.contact-btn.primary { background: var(--accent-strong); color: #fff; border-color: var(--accent-strong); }
-.contact-btn.primary:hover { background: var(--accent-strong-hover); border-color: var(--accent-strong-hover); color: #fff; }
 
 /* FOOTER */
 footer {
@@ -291,7 +272,7 @@ footer {
   <p class="hero-label">Portfolio</p>
   <h1><span id="typed-name">Euisuk Nha</span><span id="cursor" aria-hidden="true"></span></h1>
   <p class="hero-sub">Data Science graduate at UC Berkeley building ML pipelines, analytics systems, and data-driven products.</p>
-  <a href="#projects" class="hero-cta">View Projects →</a>
+  <a href="#projects" class="btn btn-primary hero-cta">View Projects →</a>
 </section>
 
 <!-- ABOUT -->
@@ -324,8 +305,8 @@ footer {
   <div class="fade-in">
     <p class="section-label">Skills</p>
     <h2>Technical Stack</h2>
-    <div class="skills-table-wrap">
-      <table class="skills-table">
+    <div class="table-wrap">
+      <table class="data-table row-hover skills-table">
         <thead>
           <tr><th scope="col">Skill</th><th scope="col">Category</th><th scope="col">Proficiency</th><th scope="col"><span class="visually-hidden">Level</span></th></tr>
         </thead>
@@ -417,7 +398,7 @@ footer {
           <span class="card-tag">Astrodynamics · ML</span>
           <h3 class="card-title">SGP4 Residual Modeling for Satellite Orbit Prediction</h3>
           <p class="card-desc">Applied ML to correct systematic along-track errors in the SGP4 propagator for the Hubble Space Telescope using 10 years of TLE records. Models predicted 30-day in-track position residuals in the RIC frame, evaluated on metrics relevant to operations rather than raw accuracy.</p>
-          <table class="results-table">
+          <table class="data-table results-table">
             <thead><tr><th scope="col">Model</th><th scope="col">Win Rate</th><th scope="col">Median Error Gain</th><th scope="col">p95 Error Reduction</th></tr></thead>
             <tbody>
               <tr><td class="model-name">Linear Regression</td><td class="result-best">54.4%</td><td>~6 km</td><td>Slight degradation</td></tr>
@@ -445,7 +426,7 @@ footer {
           <span class="card-tag">NLP · Classification</span>
           <h3 class="card-title">Email Intent Classification System</h3>
           <p class="card-desc">Classified Enron emails into four intent categories (Informational, Personal, Request, Schedule), systematically comparing baselines against tuned classical and transformer-based models.</p>
-          <table class="results-table">
+          <table class="data-table results-table">
             <thead><tr><th scope="col">Model</th><th scope="col">Test Accuracy</th><th scope="col">95% CI</th></tr></thead>
             <tbody>
               <tr><td class="model-name">Majority Class</td><td>41.0%</td><td>—</td></tr>
@@ -476,8 +457,8 @@ footer {
   <div class="fade-in">
     <p class="section-label">Experience</p>
     <h2>Where I've worked</h2>
-    <div class="exp-table-wrap">
-      <table class="exp-table">
+    <div class="table-wrap">
+      <table class="data-table row-hover exp-table">
         <thead>
           <tr><th scope="col">Period</th><th scope="col">Role & Organization</th><th scope="col">Key Impact</th></tr>
         </thead>
@@ -543,9 +524,9 @@ footer {
     <h2>Get in touch</h2>
     <p class="contact-lead">Open to full-time roles, internships, and research collaborations. Feel free to reach out.</p>
     <div class="contact-links">
-      <a href="mailto:euisuk.nha@berkeley.edu" class="contact-btn primary">✉ Send an Email</a>
-      <a href="https://github.com/nes3152" target="_blank" class="contact-btn">GitHub</a>
-      <a href="https://www.linkedin.com/in/eui-suk-nha/" target="_blank" class="contact-btn">LinkedIn</a>
+      <a href="mailto:euisuk.nha@berkeley.edu" class="btn btn-primary btn-bordered">✉ Send an Email</a>
+      <a href="https://github.com/nes3152" target="_blank" class="btn btn-outline">GitHub</a>
+      <a href="https://www.linkedin.com/in/eui-suk-nha/" target="_blank" class="btn btn-outline">LinkedIn</a>
     </div>
   </div>
 </section>
